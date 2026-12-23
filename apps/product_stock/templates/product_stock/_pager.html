@@ -1,0 +1,25 @@
+<div class="pl-foot">
+  <span>
+    <span data-i18n>Showing</span> {{ page_obj.start_index }} <span data-i18n>to</span> {{ page_obj.end_index }}
+    <span data-i18n>of</span> {{ total }}
+  </span>
+  <div class="pager">
+    {% if page_obj.has_previous %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}"><svg class="i"><use href="#i-left"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-left"/></svg></span>
+    {% endif %}
+    {% for pg in pages %}
+      {% if pg.is_page %}
+      <a class="pg {% if pg.n == page_obj.number %}on{% endif %}" href="?{% if qs %}{{ qs }}&{% endif %}page={{ pg.n }}">{{ pg.n }}</a>
+      {% else %}
+      <span class="pg dots">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}"><svg class="i"><use href="#i-right"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-right"/></svg></span>
+    {% endif %}
+  </div>
+</div>

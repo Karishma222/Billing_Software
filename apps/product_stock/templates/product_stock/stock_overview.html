@@ -1,0 +1,179 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Stock Overview{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}overview{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+
+<div class="pl-banner ov-banner">
+  <span class="pl-tile"><svg class="i"><use href="#i-box"/></svg></span>
+  <div>
+    <h2 data-i18n>Stock Overview</h2>
+    <p data-i18n>Track current stock across all products</p>
+  </div>
+  <svg class="ov-art" viewBox="0 0 260 120" aria-hidden="true">
+    <path class="art-leaf" d="M20 112c10-30 28-48 52-56-6 22-12 40-52 56z"/>
+    <path class="art-leaf" d="M240 112c-8-34-26-52-50-60 4 24 12 42 50 60z"/>
+    <rect class="art-box" x="62" y="66" width="46" height="44" rx="3"/>
+    <rect class="art-box2" x="108" y="66" width="46" height="44" rx="3"/>
+    <rect class="art-box" x="85" y="24" width="46" height="42" rx="3"/>
+    <rect class="art-clip" x="156" y="14" width="64" height="96" rx="8"/>
+    <rect class="art-nub" x="176" y="8" width="24" height="12" rx="4"/>
+    <path class="art-chk" d="M168 40l5 5 9-10M168 62l5 5 9-10M168 84l5 5 9-10"/>
+    <path class="art-ln" d="M190 40h20M190 62h20M190 84h20"/>
+  </svg>
+</div>
+
+{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+
+<div class="ov-cards">
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-box"/></svg></span>
+    <div><small data-i18n>Total Products</small><b>{{ stats.products }}</b></div>
+    <span class="mini"><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-download"/></svg></span>
+    <div><small data-i18n>Total Stock In</small><b>{{ stats.stock_in }}</b></div>
+    <span class="mini"><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="ov-card amber">
+    <span class="ov-ic"><svg class="i"><use href="#i-upload"/></svg></span>
+    <div><small data-i18n>Total Stock Out</small><b>{{ stats.stock_out }}</b></div>
+    <span class="mini"><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-check"/></svg></span>
+    <div><small data-i18n>Current Stock</small><b>{{ stats.current }}</b></div>
+    <span class="mini"><i></i><i></i><i></i><i></i></span>
+  </div>
+</div>
+
+<div class="ov-grid">
+  <section class="card ov-sum">
+    <h3 class="ov-title"><svg class="i"><use href="#i-chart"/></svg><span data-i18n>Stock Summary</span></h3>
+    <div class="ov-sumbody">
+      <div class="donut" id="donut" data-a="{{ donut.a }}" data-b="{{ donut.b }}" data-total="{{ donut.total }}">
+        <div class="donut-c">
+          <b>{{ donut.ok }}</b>
+          <span data-i18n>In Stock</span>
+        </div>
+      </div>
+      <ul class="ov-legend">
+        <li><i class="lg lg-ok"></i><span data-i18n>In Stock</span><b>{{ donut.ok }}</b></li>
+        <li><i class="lg lg-low"></i><span data-i18n>Low Stock</span><b>{{ donut.low }}</b></li>
+        <li><i class="lg lg-out"></i><span data-i18n>Out of Stock</span><b>{{ donut.out }}</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card ov-prod">
+    <form method="get" class="list-bar">
+      <div class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input type="text" name="q" value="{{ q }}" placeholder="Search products…" data-i18n-ph>
+      </div>
+      <select name="state" onchange="this.form.submit()">
+        <option value="" data-i18n>All Stock</option>
+        <option value="ok" {% if state == 'ok' %}selected{% endif %}>In Stock</option>
+        <option value="low" {% if state == 'low' %}selected{% endif %}>Low Stock</option>
+        <option value="out" {% if state == 'out' %}selected{% endif %}>Out of Stock</option>
+      </select>
+      <a class="btn btn-outline btn-i" href="{% url 'product_stock:stock_overview' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Reset</span></a>
+      <a class="btn btn-outline btn-i" href="{% url 'product_stock:stock_out' %}"><svg class="i"><use href="#i-minus"/></svg><span data-i18n>Stock Out / Adjustment</span></a>
+      <a class="btn btn-i" href="{% url 'product_stock:stock_in' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>Stock In</span></a>
+    </form>
+
+    <div class="table-wrap">
+      <table class="tree-table">
+        <thead>
+          <tr>
+            <th data-i18n>PRODUCT NAME</th>
+            <th data-i18n>CATEGORY</th>
+            <th data-i18n>STOCK</th>
+            <th data-i18n>REORDER LEVEL</th>
+            <th data-i18n>STATUS</th>
+            <th data-i18n>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in rows %}
+          <tr>
+            <td>
+              <span class="name-cell">
+                <a class="nm" href="{% url 'product_stock:product_detail' p.pk %}">{{ p.name }}</a>
+                <span class="subtext">{{ p.sku }}</span>
+              </span>
+            </td>
+            <td>{{ p.category.name }}</td>
+            <td><b>{{ p.stock }}</b> <span class="muted small">{{ p.unit }}</span></td>
+            <td>{{ p.reorder_level }}</td>
+            <td>
+              {% if p.state == 'out' %}<span class="sbadge out" data-i18n>Out of Stock</span>
+              {% elif p.state == 'low' %}<span class="sbadge low" data-i18n>Low Stock</span>
+              {% else %}<span class="sbadge ok" data-i18n>In Stock</span>{% endif %}
+            </td>
+            <td class="actions-cell">
+              <a class="icon-btn" title="Stock In" href="{% url 'product_stock:stock_in' %}?product={{ p.pk }}"><svg class="i"><use href="#i-plus"/></svg></a>
+              <a class="icon-btn" title="Stock Out / Adjustment" href="{% url 'product_stock:stock_out' %}?product={{ p.pk }}"><svg class="i"><use href="#i-minus"/></svg></a>
+              <a class="icon-btn" title="Ledger" href="{% url 'product_stock:stock_ledger' %}?product={{ p.pk }}"><svg class="i"><use href="#i-list"/></svg></a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" data-i18n>No products yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'product_stock/_pager.html' %}
+  </section>
+</div>
+
+<section class="card ra-card ov-recent">
+  <div class="ra-head">
+    <svg class="i"><use href="#i-box"/></svg>
+    <h3 data-i18n>Recent Stock Activities</h3>
+    <a class="ra-all" href="{% url 'product_stock:stock_ledger' %}"><span data-i18n>View All</span><svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="table-wrap ra-wrap">
+    <table class="tree-table">
+      <thead>
+        <tr>
+          <th data-i18n>Date</th><th data-i18n>Product Name</th><th data-i18n>Type</th>
+          <th data-i18n>Quantity</th><th data-i18n>Balance</th><th data-i18n>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in recent %}
+        <tr>
+          <td class="nw"><svg class="i sm cal"><use href="#i-cal"/></svg>{{ m.created_at|date:"d M Y, H:i" }}</td>
+          <td>{{ m.product.name }}</td>
+          <td>
+            {% if m.movement_type == 'IN' %}<span class="sbadge ok" data-i18n>Stock In</span>
+            {% elif m.movement_type == 'OUT' %}<span class="sbadge out" data-i18n>Stock Out</span>
+            {% else %}<span class="sbadge low" data-i18n>Adjustment</span>{% endif %}
+          </td>
+          <td class="{% if m.quantity > 0 %}mv-in{% else %}mv-out{% endif %}">{% if m.quantity > 0 %}+{% endif %}{{ m.quantity }}</td>
+          <td>{{ m.balance_after }}</td>
+          <td>{{ m.reason|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" data-i18n>No stock movements yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function () {
+  var d = document.getElementById('donut');
+  if (!d || !parseInt(d.dataset.total, 10)) return;
+  var a = parseFloat(d.dataset.a), b = parseFloat(d.dataset.b);
+  d.style.background = 'conic-gradient(#2a9d73 0 ' + a + '%, #e0a82e ' + a + '% ' + b + '%, #d9534f ' + b + '% 100%)';
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,245 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Bulk Import{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}import{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="42 15"/></symbol>
+</svg>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a class="crumb-home" href="{% url 'product_stock:category_list' %}" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></a>
+  <svg class="i sm sep"><use href="#i-right"/></svg>
+  <a href="{% url 'product_stock:product_list' %}" data-i18n>Products</a>
+  <svg class="i sm sep"><use href="#i-right"/></svg>
+  <span class="cur" data-i18n>Bulk Import (CSV / Excel)</span>
+</nav>
+
+<div class="pl-banner">
+  <span class="pl-tile"><svg class="i"><use href="#i-box"/></svg></span>
+  <div>
+    <h2 data-i18n>Bulk Import (CSV / Excel)</h2>
+    <p data-i18n>Import your products in bulk quickly and easily</p>
+  </div>
+  <a class="pl-stat bi-dl" href="{% url 'product_stock:product_import_template' %}">
+    <svg class="i"><use href="#i-download"/></svg><span data-i18n>Download Template</span>
+  </a>
+</div>
+
+{% if error %}<p class="msg error">{{ error }}</p>{% endif %}
+
+<div class="bi-steps">
+  <div class="bi-step {% if step > 1 %}done{% else %}active{% endif %}"><span class="bi-dotn">1</span><span data-i18n>Upload File</span></div>
+  <div class="bi-step {% if step > 2 %}done{% elif step == 2 %}active{% endif %}"><span class="bi-dotn">2</span><span data-i18n>Column Mapping</span></div>
+  <div class="bi-step {% if step > 3 %}done{% elif step == 3 %}active{% endif %}"><span class="bi-dotn">3</span><span data-i18n>Validate &amp; Import</span></div>
+</div>
+
+<form id="impForm" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="hidden" name="action" id="impAction" value="validate">
+
+  <div class="bi-grid">
+
+    <!-- 1. Upload -->
+    <div class="card">
+      <div class="bi-uphead">
+        <span class="bi-cloud"><svg class="i"><use href="#i-cloud"/></svg></span>
+        <h3 data-i18n>Upload File</h3>
+        <p data-i18n>Drag &amp; Drop your CSV or Excel file to import or choose a file</p>
+      </div>
+      <div class="bi-zone" id="impZone">
+        <svg class="i bi-zone-ic"><use href="#i-file"/></svg>
+        <b data-i18n>Drag &amp; Drop your file here</b>
+        <span class="muted small" data-i18n>or</span>
+        <button type="button" class="btn btn-i" id="impChoose"><svg class="i"><use href="#i-folder"/></svg><span data-i18n>Choose File</span></button>
+        <small class="muted" data-i18n>Supports: .csv, .xlsx | Max size: 5MB</small>
+      </div>
+      <input type="file" name="file" id="impFile" accept=".csv,.xlsx" hidden>
+      <div class="bi-or"><span data-i18n>OR</span></div>
+      <a class="btn btn-outline btn-i bi-tpl" href="{% url 'product_stock:product_import_template' %}">
+        <svg class="i"><use href="#i-download"/></svg><span data-i18n>Download Template</span>
+      </a>
+      {% if state %}
+      <div class="bi-file">
+        <svg class="i"><use href="#i-file"/></svg>
+        <b>{{ state.name }}</b>
+        <small>{{ state.size|filesizeformat }}</small>
+        <button type="button" class="bi-x" id="impClear" title="Remove"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- 2. Column mapping -->
+    <div class="card">
+      <div class="bi-head">
+        <span class="bi-ic"><svg class="i"><use href="#i-sliders"/></svg></span>
+        <div>
+          <h3 data-i18n>Column Mapping</h3>
+          <p data-i18n>Map your file columns to system fields</p>
+        </div>
+      </div>
+      {% if state %}
+      <div class="bi-map">
+        <div class="bi-maprow bi-maphead"><span data-i18n>File Column</span><span data-i18n>Map To</span></div>
+        {% for c in cols %}
+        <div class="bi-maprow">
+          <span class="bi-col"><b>{{ c.header }}{% if c.req %} <span class="req">*</span>{% endif %}</b>{% if c.sample %}<small class="subtext">{{ c.sample }}</small>{% endif %}</span>
+          <span class="bi-mapto">
+            <span class="map-ck {% if c.sel %}on{% endif %}"><svg class="i"><use href="#i-check"/></svg></span>
+            <select name="map_{{ c.i }}" class="map-sel">
+              <option value="" data-i18n>Ignore this column</option>
+              {% for f in fields %}
+              <option value="{{ f.key }}" {% if c.sel == f.key %}selected{% endif %}>{{ f.label }}{% if f.required %} *{% endif %}</option>
+              {% endfor %}
+            </select>
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="bi-note {% if problems %}bad{% else %}ok{% endif %}">
+        <svg class="i sm"><use href="#i-info"/></svg>
+        {% if problems %}
+          <span><span data-i18n>Missing required:</span> {{ missing|join:", " }}{% if dupes %} {{ dupes|join:", " }} (x2){% endif %}</span>
+        {% else %}
+          <span data-i18n>All required columns are mapped</span>
+          <svg class="i sm"><use href="#i-check"/></svg>
+        {% endif %}
+      </p>
+      {% else %}
+      <p class="bi-empty" data-i18n>Upload a file to start.</p>
+      <p class="bi-note"><svg class="i sm"><use href="#i-info"/></svg><span data-i18n>Fields marked with * are required</span></p>
+      {% endif %}
+    </div>
+
+    <!-- 3. Validation -->
+    <div class="card">
+      <div class="bi-head">
+        <span class="bi-ic"><svg class="i"><use href="#i-shield"/></svg></span>
+        <div>
+          <h3 data-i18n>Validation Report</h3>
+          <p data-i18n>Check data before importing</p>
+        </div>
+      </div>
+
+      <div class="bi-valid">
+        {% if not state %}
+          <span class="bi-vic"><svg class="i"><use href="#i-file"/></svg></span>
+          <p class="muted" data-i18n>Upload a file to start.</p>
+        {% elif problems %}
+          <span class="bi-vic warn"><svg class="i"><use href="#i-alert"/></svg></span>
+          <b class="t-warn" data-i18n>Needs attention</b>
+          <p class="muted small" data-i18n>Map all required fields to continue.</p>
+        {% else %}
+          {% if valid %}
+          <span class="bi-vic big"><svg class="i"><use href="#i-check"/></svg></span>
+          <b class="t-ok bi-ready" data-i18n>File is Ready for Import!</b>
+          {% else %}
+          <span class="bi-vic warn"><svg class="i"><use href="#i-alert"/></svg></span>
+          <b class="t-warn" data-i18n>No valid records to import</b>
+          {% endif %}
+          <p><b>{{ total }}</b> <span data-i18n>records found</span></p>
+          <div class="bi-rows">
+            <div class="bi-r"><span class="bi-rd ok"><svg class="i sm"><use href="#i-check"/></svg></span><span data-i18n>Total Records</span><em>:</em><b>{{ total }}</b></div>
+            <div class="bi-r"><span class="bi-rd ok"><svg class="i sm"><use href="#i-check"/></svg></span><span data-i18n>Valid Records</span><em>:</em><b>{{ valid }}</b></div>
+            <div class="bi-r"><span class="bi-rd bad"><svg class="i sm"><use href="#i-alert"/></svg></span><span data-i18n>Invalid Records</span><em>:</em><b>{{ error_count }}</b></div>
+          </div>
+          {% if errors %}
+          <div class="scroll bi-errs">
+            {% for e in errors %}<p class="t-bad">Row {{ e.row }}{% if e.sku %} ({{ e.sku }}){% endif %}: {{ e.msg }}</p>{% endfor %}
+            {% if more_errors %}<p class="muted">+ {{ more_errors }} more</p>{% endif %}
+          </div>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <button type="submit" id="impGo" class="btn btn-i bi-go" {% if not can_import %}disabled{% endif %}>
+        <svg class="i"><use href="#i-check"/></svg><span data-i18n>Import Data</span>
+      </button>
+    </div>
+  </div>
+</form>
+
+<section class="card bi-result">
+  <div class="bi-rhead">
+    <span class="bi-ic soft"><svg class="i"><use href="#i-chart"/></svg></span>
+    <h3 data-i18n>Import Result</h3>
+    {% if result %}<span class="muted small bi-date"><span data-i18n>Import Date</span>: {% now "d M Y, h:i A" %}</span>{% endif %}
+  </div>
+  <div class="bi-stats">
+    <div class="bi-stat">
+      <span class="bi-ic soft"><svg class="i"><use href="#i-file"/></svg></span>
+      <div><small data-i18n>Total Records</small><b>{% if result %}{{ result.total }}{% else %}-{% endif %}</b></div>
+    </div>
+    <div class="bi-stat st-ok">
+      <span class="bi-ic"><svg class="i"><use href="#i-shield"/></svg></span>
+      <div><small data-i18n>Imported</small><b>{% if result %}{{ result.imported }}{% else %}-{% endif %}</b></div>
+    </div>
+    <div class="bi-stat st-bad">
+      <span class="bi-ic"><svg class="i"><use href="#i-alert"/></svg></span>
+      <div><small data-i18n>Failed</small><b>{% if result %}{{ result.failed }}{% else %}-{% endif %}</b></div>
+    </div>
+    <div class="bi-stat {% if result %}{% if result.status == 'completed' %}st-ok{% elif result.status == 'partial' %}st-warn{% else %}st-bad{% endif %}{% endif %}">
+      <span class="bi-ic"><svg class="i"><use href="#i-ring"/></svg></span>
+      <div>
+        <small data-i18n>Status</small>
+        <b>
+          {% if result %}
+            {% if result.status == 'completed' %}<span data-i18n>Completed</span>
+            {% elif result.status == 'partial' %}<span data-i18n>Partially Completed</span>
+            {% else %}<span data-i18n>Failed</span>{% endif %}
+          {% else %}<span data-i18n>Pending</span>{% endif %}
+        </b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('impForm');
+  var act = document.getElementById('impAction');
+  var file = document.getElementById('impFile');
+  var zone = document.getElementById('impZone');
+  if (!form || !act || !file || !zone) return;
+
+  function send(a) { act.value = a; form.submit(); }
+
+  document.getElementById('impChoose').addEventListener('click', function () { file.click(); });
+  file.addEventListener('change', function () { if (file.files.length) send('upload'); });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('drag'); });
+  });
+  zone.addEventListener('drop', function (e) {
+    if (e.dataTransfer.files.length) { file.files = e.dataTransfer.files; send('upload'); }
+  });
+
+  document.querySelectorAll('.map-sel').forEach(function (s) {
+    s.addEventListener('change', function () { send('validate'); });
+  });
+  var clr = document.getElementById('impClear');
+  if (clr) clr.addEventListener('click', function () { send('clear'); });
+  var go = document.getElementById('impGo');
+  if (go) go.addEventListener('click', function () { act.value = 'import'; });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Product & Stock{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'product_stock/css/product_stock.css' %}">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('ps-theme') || 'light';
+  </script>
+</head>
+<body data-active="{% block active %}{% endblock %}" data-tab="{% block tab %}{% endblock %}"></body>
+<aside class="sidebar">
+    <div class="brand">Errors2Experts<small>Billing & GST</small></div>
+    <nav>
+      <p class="nav-label" data-i18n>SALES</p>
+      <a href="#" data-nav="dashboard" data-i18n>Dashboard</a>
+      <a href="#" data-nav="new-bill" data-i18n>New Bill</a>
+      <a href="#" data-nav="bills" data-i18n>Bills & Invoices</a>
+      <a href="#" data-nav="payments" data-i18n>Payments & Dues</a>
+      <a href="#" data-nav="returns" data-i18n>Returns & Refunds</a>
+      <p class="nav-label" data-i18n>CATALOGUE</p>
+      <a href="{% url 'product_stock:category_list' %}" data-nav="products" data-i18n>Products</a>
+      <!-- <a href="{% url 'product_stock:category_list' %}" data-nav="products" data-i18n>Products</a> -->
+      <a href="{% url 'product_stock:stock_overview' %}" data-nav="stock" data-i18n>Stock & Purchase</a>
+      <a href="#" data-nav="customers" data-i18n>Customers</a>
+      <a href="#" data-nav="suppliers" data-i18n>Suppliers</a>
+      <p class="nav-label" data-i18n>INSIGHTS</p>
+      <a href="#" data-nav="reports" data-i18n>Reports</a>
+      <a href="#" data-nav="notifications" data-i18n>Notifications</a>
+      <a href="#" data-nav="settings" data-i18n>Settings</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 data-i18n>{% block page_title %}{% endblock %}</h1>
+        <small data-i18n>Module 3 · Product, Stock & Purchase</small>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill" id="langBtn">EN | தமிழ்</button>
+        <button type="button" class="pill" id="themeBtn" data-i18n>Dark mode</button>
+        <span class="avatar">SP</span>
+      </div>
+    </header>
+    {% block tabs %}
+    <nav class="tabs">
+      <a href="{% url 'product_stock:category_list' %}" data-tab="categories" data-i18n>Categories</a>
+      <a href="{% url 'product_stock:product_list' %}" data-tab="products" data-i18n>Products</a>
+      <a href="{% url 'product_stock:product_import' %}" data-tab="import" data-i18n>Bulk Import</a>
+      <a href="{% url 'product_stock:barcode_labels' %}" data-tab="barcode" data-i18n>Barcode Labels</a>
+    </nav>
+    {% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{% static 'product_stock/js/product_stock.js' %}"></script>
+</html>

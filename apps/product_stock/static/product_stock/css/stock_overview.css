@@ -1,0 +1,189 @@
+.stock-overview {
+    padding: 24px;
+    min-height: 80vh;
+}
+
+.stock-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.stock-heading h2 {
+    color: #075c36;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stock-heading p {
+    color: #718078;
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.stock-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+
+.stock-search {
+    width: 380px;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d6e5dc;
+    border-radius: 9px;
+    outline: none;
+}
+
+.stock-search:focus {
+    border-color: #16834d;
+}
+
+.stock-filter {
+    padding: 12px;
+    border: 1px solid #d6e5dc;
+    border-radius: 9px;
+    background: #fff;
+    color: #24543a;
+}
+
+.stock-new-btn {
+    margin-left: auto;
+    padding: 12px 22px;
+    background: #075c36;
+    color: #fff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.stock-new-btn:hover {
+    background: #064629;
+    color: #fff;
+}
+
+.stock-table-wrapper {
+    background: #fff;
+    border-radius: 13px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.stock-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.stock-table thead {
+    background: #086039;
+    color: #fff;
+}
+
+.stock-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stock-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #e8eee9;
+    vertical-align: middle;
+}
+
+.stock-table tbody tr:hover {
+    background: #f5fbf7;
+}
+
+.stock-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.stock-product img,
+.stock-product-placeholder {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border: 1px solid #edf1ed;
+    border-radius: 8px;
+    padding: 3px;
+    background: #fff;
+}
+
+.stock-product-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #087344;
+    background: #e8f5ed;
+    font-size: 19px;
+}
+
+.stock-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stock-in {
+    color: #08763e;
+    background: #e0f5e8;
+}
+
+.stock-low {
+    color: #a56500;
+    background: #fff2d5;
+}
+
+.stock-out {
+    color: #c52222;
+    background: #ffe2e2;
+}
+
+.stock-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #7b8980;
+}
+
+.stock-footer {
+    padding: 15px 20px;
+    color: #68766d;
+    font-size: 14px;
+}
+
+@media(max-width: 768px) {
+    .stock-overview {
+        padding: 14px;
+    }
+
+    .stock-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .stock-search {
+        width: 100%;
+    }
+
+    .stock-new-btn {
+        margin-left: 0;
+    }
+}
+

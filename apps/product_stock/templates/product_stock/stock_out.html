@@ -1,0 +1,62 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Stock Out / Adjustment{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}out{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+
+<div class="pl-banner">
+  <span class="pl-tile"><svg class="i"><use href="#i-minus"/></svg></span>
+  <div>
+    <h2 data-i18n>Stock Out / Adjustment</h2>
+    <p data-i18n>Remove or correct stock with a reason</p>
+  </div>
+</div>
+
+<div class="card narrow">
+  {% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="full">
+        <label for="{{ form.product.id_for_label }}" data-i18n>Product</label>
+        {{ form.product }}
+        <span class="err small">{{ form.product.errors|join:", " }}</span>
+      </div>
+      <div>
+        <label for="{{ form.action.id_for_label }}" data-i18n>Action</label>
+        {{ form.action }}
+        <span class="err small">{{ form.action.errors|join:", " }}</span>
+      </div>
+      <div>
+        <label for="{{ form.quantity.id_for_label }}" data-i18n>Quantity</label>
+        {{ form.quantity }}
+        <span class="err small">{{ form.quantity.errors|join:", " }}</span>
+        <p class="help" data-i18n>For Adjustment, enter the actual counted stock.</p>
+      </div>
+      <div>
+        <label for="{{ form.reason.id_for_label }}" data-i18n>Reason</label>
+        {{ form.reason }}
+        <span class="err small">{{ form.reason.errors|join:", " }}</span>
+      </div>
+      <div>
+        <label for="{{ form.reference.id_for_label }}" data-i18n>Reference</label>
+        {{ form.reference }}
+        <span class="err small">{{ form.reference.errors|join:", " }}</span>
+      </div>
+      <div class="full">
+        <label for="{{ form.note.id_for_label }}" data-i18n>Note</label>
+        {{ form.note }}
+        <span class="err small">{{ form.note.errors|join:", " }}</span>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-outline" href="{% url 'product_stock:stock_overview' %}" data-i18n>Cancel</a>
+      <button class="btn btn-i" type="submit"><svg class="i"><use href="#i-save"/></svg><span data-i18n>Save</span></button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Barcode Label Print{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}barcode{% endblock %}
+{% block page_title %}Barcode Label Print{% endblock %}
+
+{% block content %}
+<div class="card narrow">
+  {% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="full">
+        <label data-i18n>Select products</label>
+        <select name="products" multiple>
+          {% for p in products %}
+          <option value="{{ p.pk }}">{{ p.name }} ({{ p.sku }}){% if not p.barcode %} - no barcode{% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label data-i18n>Label size</label>
+        <select name="size">
+          {% for key, label in sizes %}<option value="{{ key }}" {% if key == 'medium' %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label data-i18n>Copies per product</label>
+        <input type="number" name="copies" value="1" min="1" max="100">
+      </div>
+      <div>
+        <label class="check"><input type="checkbox" name="include_price" checked> <span data-i18n>Include price</span></label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-outline" href="{% url 'product_stock:product_list' %}" data-i18n>Cancel</a>
+      <button class="btn" type="submit" data-i18n>Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

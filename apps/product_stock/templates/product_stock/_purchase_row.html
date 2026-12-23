@@ -1,0 +1,16 @@
+<tr>
+  <td>
+    <select name="product" class="pu-sel">
+      <option value="" data-i18n>Select product…</option>
+      {% for p in products %}
+      <option value="{{ p.pk }}" data-cost="{{ p.purchase_price }}" data-gst="{{ p.gst_rate }}" {% if r.product == p.pk|stringformat:"s" %}selected{% endif %}>{{ p.name }} ({{ p.sku }})</option>
+      {% endfor %}
+    </select>
+    {% if r.error %}<small class="err">{{ r.error }}</small>{% endif %}
+  </td>
+  <td><input type="number" name="qty" min="1" step="1" value="{{ r.qty }}" placeholder="0"></td>
+  <td><input type="number" name="cost" min="0" step="0.01" value="{{ r.cost }}" placeholder="0.00"></td>
+  <td><input type="number" name="gst" min="0" max="100" step="0.01" value="{{ r.gst }}" placeholder="0"></td>
+  <td class="line">₹0.00</td>
+  <td><button type="button" class="icon-btn danger rm" title="Remove"><svg class="i"><use href="#i-trash"/></svg></button></td>
+</tr>

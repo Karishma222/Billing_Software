@@ -1,0 +1,109 @@
+{% extends 'report/base_report.html' %}
+{% block title %}{{ spec.title }}{% endblock %}
+{% block page_title %}{{ spec.title }}{% endblock %}
+
+{% block content %}
+{% include 'report/_icons.html' %}
+
+<div class="rp-only-print rp-printhead">
+  <h2>{{ spec.title }}</h2>
+  <p>{% if 'date' in spec.filters %}{{ p.d_from|date:"d M Y" }} – {{ p.d_to|date:"d M Y" }} · {% endif %}{% now "d M Y, H:i" %}</p>
+</div>
+
+{% if date_error %}<p class="rp-msg warn">{{ date_error }}</p>{% endif %}
+{% if notice == 'xlsx' %}<p class="rp-msg warn">Excel export needs openpyxl (pip install openpyxl). Use CSV for now, it opens in Excel.</p>{% endif %}
+
+<div class="rp-cards">
+  {% for s in summary %}
+  <div class="rp-sum">
+    <span class="rp-ic"><svg class="rp-i"><use href="#rp-{{ s.icon }}"/></svg></span>
+    <div>
+      <small data-i18n>{{ s.label }}</small>
+      <b>{% if s.kind == 'money' %}₹{{ s.value|floatformat:"2g" }}{% else %}{{ s.value }}{% endif %}</b>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<form method="get" class="rp-bar rp-noprint">
+  <div class="rp-search">
+    <svg class="rp-i"><use href="#rp-search"/></svg>
+    <input type="text" name="q" value="{{ p.q }}" placeholder="Search…" data-i18n-ph>
+  </div>
+
+  {% if 'category' in spec.filters or 'state' in spec.filters %}
+  <button type="button" id="rpFilterBtn" class="rp-btn outline"><svg class="rp-i"><use href="#rp-filter"/></svg><span data-i18n>Filters</span></button>
+  {% endif %}
+
+  {% if 'date' in spec.filters %}
+  <div class="rp-dates">
+    <span data-i18n>Date range</span>
+    <input type="date" name="from" value="{{ p.d_from|date:'Y-m-d' }}">
+    <span>–</span>
+    <input type="date" name="to" value="{{ p.d_to|date:'Y-m-d' }}">
+  </div>
+  {% endif %}
+
+  <details class="rp-export">
+    <summary class="rp-btn outline"><svg class="rp-i"><use href="#rp-download"/></svg><span data-i18n>Export PDF / Excel / CSV</span></summary>
+    <div class="rp-menu">
+      <a href="{% url 'report:report_export' slug %}?{{ qs }}{% if qs %}&{% endif %}format=pdf" target="_blank" rel="noopener" data-i18n>PDF (print view)</a>
+      <a href="{% url 'report:report_export' slug %}?{{ qs }}{% if qs %}&{% endif %}format=xlsx" data-i18n>Excel (.xlsx)</a>
+      <a href="{% url 'report:report_export' slug %}?{{ qs }}{% if qs %}&{% endif %}format=csv" data-i18n>CSV</a>
+    </div>
+  </details>
+
+  <a class="rp-btn outline" href="{% url 'report:report_view' slug %}"><svg class="rp-i"><use href="#rp-reset"/></svg><span data-i18n>Reset</span></a>
+
+  {% if 'category' in spec.filters or 'state' in spec.filters %}
+  <div id="rpFilterPanel" class="rp-panel" {% if not p.category and not p.state %}hidden{% endif %}>
+    {% if 'category' in spec.filters %}
+    <select name="category" class="rp-select">
+      <option value="" data-i18n>All Categories</option>
+      {% for c in categories %}
+      <option value="{{ c.pk }}" {% if p.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.full_name }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    {% if 'state' in spec.filters %}
+    <select name="state" class="rp-select">
+      <option value="" data-i18n>All Stock</option>
+      <option value="ok" {% if p.state == 'ok' %}selected{% endif %}>In Stock</option>
+      <option value="low" {% if p.state == 'low' %}selected{% endif %}>Low Stock</option>
+      <option value="out" {% if p.state == 'out' %}selected{% endif %}>Out of Stock</option>
+    </select>
+    {% endif %}
+  </div>
+  {% endif %}
+</form>
+
+<div class="rp-wrap">
+  <table class="rp-table">
+    <thead>
+      <tr>{% for col in columns %}<th class="t-{{ col.type }}" data-i18n>{{ col.label }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for row in cells %}
+      <tr>
+        {% for c in row %}
+        <td class="t-{{ c.t }}">
+          {% if c.t == 'money' %}₹{{ c.v|floatformat:"2g" }}
+          {% elif c.t == 'date' %}{{ c.v|date:"d M Y" }}
+          {% elif c.t == 'status' %}<span class="rp-badge {% if c.v == 'Out of Stock' %}out{% elif c.v == 'Low Stock' %}low{% else %}ok{% endif %}" data-i18n>{{ c.v }}</span>
+          {% else %}{{ c.v }}{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% empty %}
+      <tr><td colspan="{{ columns|length }}" data-i18n>No data for the selected filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if not printing %}{% include 'report/_pager.html' %}{% endif %}
+
+{% if printing %}
+<script>window.addEventListener('load', function () { window.print(); });</script>
+{% endif %}
+{% endblock %}

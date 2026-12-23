@@ -1,0 +1,94 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Purchase List{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}purchases{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+{% include 'product_stock/_purchase_icons.html' %}
+
+<div class="pu-banner">
+  <span class="pu-tile"><svg class="i"><use href="#i-cart"/></svg></span>
+  <div>
+    <h2 data-i18n>Purchase List</h2>
+    <p data-i18n>Module 3 · Product, Stock &amp; Purchase</p>
+    <span class="pu-underline"></span>
+  </div>
+  {% include 'product_stock/_purchase_art.html' %}
+</div>
+
+{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+
+<form method="get" class="list-bar pu-bar">
+  <div class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input type="text" name="q" value="{{ q }}" placeholder="Search by Purchase No., Supplier…" data-i18n-ph>
+  </div>
+  <button type="button" id="filterBtn" class="btn btn-outline btn-i"><svg class="i"><use href="#i-filter"/></svg><span data-i18n>Filters</span></button>
+  <a class="btn btn-i pu-new" href="{% url 'product_stock:purchase_add' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>New</span><svg class="i"><use href="#i-arrow"/></svg></a>
+  <div id="filterPanel" class="filter-panel pu-filters" {% if not has_filter %}hidden{% endif %}>
+    <label><span data-i18n>From</span> <input type="date" name="from" value="{{ date_from }}" onchange="this.form.submit()"></label>
+    <label><span data-i18n>To</span> <input type="date" name="to" value="{{ date_to }}" onchange="this.form.submit()"></label>
+    <a class="btn btn-outline" href="{% url 'product_stock:purchase_list' %}" data-i18n>Reset</a>
+  </div>
+</form>
+
+<section class="card pu-listcard">
+  {% if total %}
+  <div class="table-wrap">
+    <table class="tree-table pu-table">
+      <thead>
+        <tr>
+          <th><svg class="i"><use href="#i-tag"/></svg><span data-i18n>Purchase No.</span></th>
+          <th><svg class="i"><use href="#i-user"/></svg><span data-i18n>Supplier</span></th>
+          <th><svg class="i"><use href="#i-cal"/></svg><span data-i18n>Date</span></th>
+          <th><svg class="i"><use href="#i-rupee"/></svg><span data-i18n>Amount</span></th>
+          <th><svg class="i"><use href="#i-check"/></svg><span data-i18n>Status</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pu in page_obj %}
+        <tr>
+          <td><a class="nm" href="{% url 'product_stock:purchase_detail' pu.pk %}">{{ pu.purchase_no }}</a></td>
+          <td>
+            <span class="name-cell">
+              <span class="nm">{{ pu.supplier_name }}</span>
+              <span class="subtext">{{ pu.n_items }} <span data-i18n>items</span>{% if pu.invoice_no %} • {{ pu.invoice_no }}{% endif %}</span>
+            </span>
+          </td>
+          <td>{{ pu.date|date:"d M Y" }}</td>
+          <td><b>₹{{ pu.total|floatformat:2 }}</b></td>
+          <td><span class="sbadge ok"><span data-i18n>Posted</span></span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="pu-empty">
+    <svg class="pu-empty-art" viewBox="0 0 220 140" aria-hidden="true">
+      <ellipse class="ea-cloud" cx="110" cy="76" rx="92" ry="54"/>
+      <path class="art-leaf" d="M50 118c4-22 16-34 34-40-2 18-10 32-34 40z"/>
+      <rect class="ea-doc" x="84" y="26" width="62" height="84" rx="8"/>
+      <path class="art-ln" d="M96 46h38M96 60h38M96 74h26"/>
+      <circle class="ea-lens" cx="140" cy="92" r="20"/>
+      <path class="ea-handle" d="M154 106l18 18"/>
+    </svg>
+    <h3 data-i18n>No Purchase Records Found</h3>
+    <p data-i18n>Start adding your first purchase entry</p>
+    <a class="btn btn-outline btn-i" href="{% url 'product_stock:purchase_add' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>Add Purchase</span></a>
+  </div>
+  {% endif %}
+  {% include 'product_stock/_pager.html' %}
+</section>
+
+<div class="wave-foot" aria-hidden="true">
+  <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <path class="wf1" d="M0 80 C240 20 480 140 720 80 S1200 20 1440 80 V160 H0Z"/>
+    <path class="wf2" d="M0 110 C300 60 520 150 800 105 S1250 70 1440 110 V160 H0Z"/>
+    <path class="wf3" d="M0 142 C260 112 560 160 860 136 S1280 116 1440 142 V160 H0Z"/>
+  </svg>
+</div>
+{% endblock %}

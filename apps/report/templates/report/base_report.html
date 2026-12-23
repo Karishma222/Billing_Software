@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Reports{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'report/css/report.css' %}">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('ps-theme') || 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="rp-body">
+  {% url 'product_stock:category_list' as u_products %}
+  {% url 'product_stock:stock_overview' as u_stock %}
+
+  <aside class="rp-sidebar">
+    <div class="rp-brand">Errors2Experts<small>Billing &amp; GST</small></div>
+    <nav>
+      <p class="rp-nav-label" data-i18n>SALES</p>
+      <a href="#" data-i18n>Dashboard</a>
+      <a href="#" data-i18n>New Bill</a>
+      <a href="#" data-i18n>Bills &amp; Invoices</a>
+      <a href="#" data-i18n>Payments &amp; Dues</a>
+      <a href="#" data-i18n>Returns &amp; Refunds</a>
+      <p class="rp-nav-label" data-i18n>CATALOGUE</p>
+      <a href="{{ u_products|default:'#' }}" data-i18n>Products</a>
+      <a href="{{ u_stock|default:'#' }}" data-i18n>Stock &amp; Purchase</a>
+      <a href="#" data-i18n>Customers</a>
+      <a href="#" data-i18n>Suppliers</a>
+      <p class="rp-nav-label" data-i18n>INSIGHTS</p>
+      <a class="active" href="{% url 'report:report_hub' %}" data-i18n>Reports</a>
+      <a href="#" data-i18n>Notifications</a>
+      <a href="#" data-i18n>Settings</a>
+    </nav>
+  </aside>
+
+  <main class="rp-main">
+    <header class="rp-topbar">
+      <div>
+        <h1 data-i18n>{% block page_title %}{% endblock %}</h1>
+        <small data-i18n>Module 7 · Reports, Dashboard &amp; Analytics</small>
+      </div>
+      <div class="rp-top-actions">
+        <button type="button" class="rp-pill" id="rpLangBtn">EN | தமிழ்</button>
+        <button type="button" class="rp-pill" id="rpThemeBtn">Dark mode</button>
+        <span class="rp-avatar">SP</span>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{% static 'report/js/report.js' %}"></script>
+</body>
+</html>

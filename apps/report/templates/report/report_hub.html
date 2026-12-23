@@ -1,0 +1,31 @@
+{% extends 'report/base_report.html' %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+{% include 'report/_icons.html' %}
+
+<p class="rp-sub" data-i18n>Pick a report, apply filters and export it</p>
+
+<div class="rp-hub">
+  {% for slug, s in ready %}
+  <a class="rp-hubcard" href="{% url 'report:report_view' slug %}">
+    <span class="rp-ic"><svg class="rp-i"><use href="#rp-{{ s.icon }}"/></svg></span>
+    <div><b data-i18n>{{ s.title }}</b><small data-i18n>{{ s.desc }}</small></div>
+    <svg class="rp-i rp-go"><use href="#rp-arrow"/></svg>
+  </a>
+  {% endfor %}
+
+  {% for s in planned %}
+  <div class="rp-hubcard off">
+    <span class="rp-ic"><svg class="rp-i"><use href="#rp-chart"/></svg></span>
+    <div>
+      <b data-i18n>{{ s.title }}</b>
+      <small data-i18n>{{ s.desc }}</small>
+      <small><span data-i18n>Needs</span>: {{ s.needs }}</small>
+    </div>
+    <span class="rp-badge low" data-i18n>Coming soon</span>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

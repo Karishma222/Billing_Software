@@ -1,0 +1,33 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Barcode Label Print{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}barcode{% endblock %}
+{% block page_title %}Barcode Label Print{% endblock %}
+
+{% block content %}
+<div class="toolbar no-print">
+  <a class="btn btn-outline" href="{% url 'product_stock:barcode_labels' %}" data-i18n>Back</a>
+  <button class="btn ml-auto" type="button" onclick="window.print()" data-i18n>Print</button>
+</div>
+
+<div class="label-sheet">
+  {% for p in labels %}
+  <div class="label" data-w="{{ w }}" data-h="{{ h }}">
+    <div>{{ p.name|truncatechars:28 }}</div>
+    <svg class="barcode" data-code="{{ p.barcode }}"></svg>
+    {% if include_price %}<div><b>₹{{ p.selling_price }}</b></div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script>
+  document.querySelectorAll('.label').forEach(function (el) {
+    el.style.width = el.dataset.w;
+    el.style.height = el.dataset.h;
+  });
+  document.querySelectorAll('svg.barcode').forEach(function (el) {
+    JsBarcode(el, el.dataset.code, {format: 'CODE128', height: 40, fontSize: 12, margin: 0});
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Stock Ledger{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}ledger{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="12" y2="13"/><line x1="8" y1="17" x2="10" y2="17"/><circle cx="17" cy="17" r="4"/><polyline points="17 15 17 17 18.5 18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</svg>
+
+<div class="pl-banner lg-banner">
+  <svg class="bn-waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path class="bw1" d="M0 90 C200 30 380 130 600 80 S1000 20 1200 70 V140 H0Z"/>
+    <path class="bw2" d="M0 115 C240 70 420 140 680 105 S1040 60 1200 100 V140 H0Z"/>
+  </svg>
+  <span class="pl-tile"><svg class="i"><use href="#i-ledger"/></svg></span>
+  <div>
+    <h2 data-i18n>Stock Ledger</h2>
+    <p data-i18n>Every stock change is recorded here</p>
+    <span class="bn-line"></span>
+  </div>
+  <svg class="lg-art" viewBox="0 0 300 140" aria-hidden="true">
+    <path class="art-leaf" d="M14 136c10-34 30-54 56-62-6 26-14 46-56 62z"/>
+    <path class="art-leaf" d="M288 136c-8-38-28-58-54-66 4 28 12 48 54 66z"/>
+    <rect class="art-box" x="62" y="88" width="52" height="46" rx="3"/>
+    <rect class="art-box2" x="114" y="88" width="52" height="46" rx="3"/>
+    <rect class="art-box" x="88" y="44" width="52" height="44" rx="3"/>
+    <g transform="rotate(-6 200 70)">
+      <rect class="art-clip" x="168" y="16" width="86" height="118" rx="8"/>
+      <rect class="art-nub" x="196" y="8" width="30" height="13" rx="4"/>
+      <text class="art-tx" x="178" y="50">STOCK</text>
+      <text class="art-tx" x="178" y="66">LEDGER</text>
+      <path class="art-chk" d="M180 84l5 5 9-10M180 106l5 5 9-10"/>
+      <path class="art-ln" d="M202 84h40M202 106h40"/>
+    </g>
+  </svg>
+</div>
+
+<form method="get" class="list-bar lg-bar">
+  {% if focus %}<input type="hidden" name="product" value="{{ focus.pk }}">{% endif %}
+  <div class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input type="text" name="q" value="{{ q }}" placeholder="Search product or reference…" data-i18n-ph>
+  </div>
+  <div class="lg-sel">
+    <svg class="i"><use href="#i-grid"/></svg>
+    <select name="type" onchange="this.form.submit()">
+      <option value="" data-i18n>All Types</option>
+      <option value="IN" {% if mtype == 'IN' %}selected{% endif %}>Stock In</option>
+      <option value="OUT" {% if mtype == 'OUT' %}selected{% endif %}>Stock Out</option>
+      <option value="ADJUST" {% if mtype == 'ADJUST' %}selected{% endif %}>Adjustment</option>
+    </select>
+  </div>
+  <div class="dt"><input type="date" name="from" value="{{ date_from }}" onchange="this.form.submit()"><svg class="i"><use href="#i-cal"/></svg></div>
+  <span class="dt-sep">-</span>
+  <div class="dt"><input type="date" name="to" value="{{ date_to }}" onchange="this.form.submit()"><svg class="i"><use href="#i-cal"/></svg></div>
+  <a class="btn btn-outline btn-i" href="{% url 'product_stock:stock_ledger' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Reset</span></a>
+</form>
+
+{% if focus %}
+<p class="subtitle"><span data-i18n>Showing movements for</span> <b>{{ focus.name }}</b> ({{ focus.sku }})
+  · <a href="{% url 'product_stock:stock_ledger' %}" data-i18n>Show all</a></p>
+{% endif %}
+
+<div class="ov-cards lg-cards">
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-box"/></svg></span>
+    <div><small data-i18n>Total Entries</small><b>{{ stats.total }}</b></div>
+    <svg class="cw" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42 C60 12 120 62 190 34 S270 22 300 32 V60 H0Z"/></svg>
+  </div>
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-plus"/></svg></span>
+    <div><small data-i18n>Stock In</small><b>{{ stats.ins }}</b></div>
+    <svg class="cw" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C70 20 130 58 200 30 S270 18 300 28 V60 H0Z"/></svg>
+  </div>
+  <div class="ov-card amber">
+    <span class="ov-ic"><svg class="i"><use href="#i-minus"/></svg></span>
+    <div><small data-i18n>Stock Out</small><b>{{ stats.outs }}</b></div>
+    <svg class="cw" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C50 10 130 58 190 36 S270 14 300 26 V60 H0Z"/></svg>
+  </div>
+  <div class="ov-card">
+    <span class="ov-ic"><svg class="i"><use href="#i-chart"/></svg></span>
+    <div><small data-i18n>Net Change</small><b>{% if stats.net > 0 %}+{% endif %}{{ stats.net }}</b></div>
+    <svg class="cw" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C60 16 140 60 200 32 S270 20 300 30 V60 H0Z"/></svg>
+  </div>
+</div>
+
+<div class="table-wrap lg-wrap">
+  <table class="tree-table lg-table">
+    <thead>
+      <tr>
+        <th><svg class="i"><use href="#i-cal"/></svg><span data-i18n>DATE</span></th>
+        <th><svg class="i"><use href="#i-box"/></svg><span data-i18n>PRODUCT NAME</span></th>
+        <th><svg class="i"><use href="#i-tag"/></svg><span data-i18n>TYPE</span></th>
+        <th><svg class="i"><use href="#i-hash"/></svg><span data-i18n>QUANTITY</span></th>
+        <th><svg class="i"><use href="#i-scale"/></svg><span data-i18n>BALANCE</span></th>
+        <th><svg class="i"><use href="#i-bookmark"/></svg><span data-i18n>REASON</span></th>
+        <th><svg class="i"><use href="#i-doc"/></svg><span data-i18n>REFERENCE</span></th>
+        <th data-i18n>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in page_obj %}
+      <tr>
+        <td>
+          <span class="lg-date">
+            <svg class="i"><use href="#i-cal"/></svg>
+            <span>{{ m.created_at|date:"d M Y" }}<small>{{ m.created_at|date:"H:i" }}</small></span>
+          </span>
+        </td>
+        <td>
+          <span class="pname">
+            <span class="thumb">
+              {% if m.product.image %}<img src="{% url 'product_stock:product_image' m.product.pk %}" alt="{{ m.product.name }}" loading="lazy">{% else %}<svg class="i"><use href="#i-box"/></svg>{% endif %}
+            </span>
+            <span class="name-cell">
+              <span class="nm">{{ m.product.name }}</span>
+              <span class="subtext">{{ m.product.sku }}</span>
+            </span>
+          </span>
+        </td>
+        <td>
+          {% if m.movement_type == 'IN' %}<span class="sbadge ok" data-i18n>Stock In</span>
+          {% elif m.movement_type == 'OUT' %}<span class="sbadge out" data-i18n>Stock Out</span>
+          {% else %}<span class="sbadge low" data-i18n>Adjustment</span>{% endif %}
+        </td>
+        <td class="lg-qty {% if m.quantity > 0 %}mv-in{% else %}mv-out{% endif %}">{% if m.quantity > 0 %}+{% endif %}{{ m.quantity }}</td>
+        <td><b>{{ m.balance_after }}</b></td>
+        <td>{% if m.reason %}<span class="rs-pill">{{ m.reason }}</span>{% else %}-{% endif %}</td>
+        <td>{{ m.reference|default:"-" }}</td>
+        <td>
+          <a class="vbtn" href="{% url 'product_stock:product_detail' m.product.pk %}">
+            <svg class="i"><use href="#i-eye"/></svg><span data-i18n>View</span>
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" data-i18n>No stock movements yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="lg-foot">
+  <span class="info">
+    <svg class="i"><use href="#i-info"/></svg>
+    <span><span data-i18n>Showing</span> {{ page_obj.start_index }} <span data-i18n>to</span> {{ page_obj.end_index }}
+    <span data-i18n>of</span> {{ total }} <span data-i18n>entries</span></span>
+  </span>
+  <div class="pager">
+    {% if page_obj.has_previous %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}"><svg class="i"><use href="#i-left"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-left"/></svg></span>
+    {% endif %}
+    {% for pg in pages %}
+      {% if pg.is_page %}
+      <a class="pg {% if pg.n == page_obj.number %}on{% endif %}" href="?{% if qs %}{{ qs }}&{% endif %}page={{ pg.n }}">{{ pg.n }}</a>
+      {% else %}
+      <span class="pg dots">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}"><svg class="i"><use href="#i-right"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-right"/></svg></span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wave-foot" aria-hidden="true">
+  <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <path class="wf1" d="M0 80 C240 20 480 140 720 80 S1200 20 1440 80 V160 H0Z"/>
+    <path class="wf2" d="M0 110 C300 60 520 150 800 105 S1250 70 1440 110 V160 H0Z"/>
+    <path class="wf3" d="M0 142 C260 112 560 160 860 136 S1280 116 1440 142 V160 H0Z"/>
+  </svg>
+</div>
+{% endblock %}

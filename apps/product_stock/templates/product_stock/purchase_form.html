@@ -1,0 +1,134 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Purchase Entry{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}purchases{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+{% include 'product_stock/_purchase_icons.html' %}
+
+<div class="pu-banner">
+  <span class="pu-tile"><svg class="i"><use href="#i-cart"/></svg></span>
+  <div>
+    <h2 data-i18n>Purchase Entry</h2>
+    <p data-i18n>Module 3 · Product, Stock &amp; Purchase</p>
+    <span class="pu-underline"></span>
+  </div>
+  {% include 'product_stock/_purchase_art.html' %}
+</div>
+
+<form method="post" class="card pu-card" id="puForm">
+  {% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
+
+  <div class="pu-grid">
+    <div class="pu-field">
+      <label for="{{ form.supplier_name.id_for_label }}"><svg class="i"><use href="#i-truck"/></svg><span data-i18n>Supplier</span> <span class="req">*</span></label>
+      {{ form.supplier_name }}
+      <datalist id="suppliers">{% for s in suppliers %}<option value="{{ s }}">{% endfor %}</datalist>
+      <span class="cf-err">{{ form.supplier_name.errors|join:", " }}</span>
+    </div>
+    <div class="pu-field">
+      <label for="{{ form.invoice_no.id_for_label }}"><svg class="i"><use href="#i-file"/></svg><span data-i18n>Invoice number</span></label>
+      {{ form.invoice_no }}
+      <span class="cf-err">{{ form.invoice_no.errors|join:", " }}</span>
+    </div>
+    <div class="pu-field">
+      <label for="{{ form.date.id_for_label }}"><svg class="i"><use href="#i-cal"/></svg><span data-i18n>Date</span> <span class="req">*</span></label>
+      {{ form.date }}
+      <span class="cf-err">{{ form.date.errors|join:", " }}</span>
+    </div>
+    <div class="pu-field">
+      <label for="{{ form.notes.id_for_label }}"><svg class="i"><use href="#i-list"/></svg><span data-i18n>Note</span></label>
+      {{ form.notes }}
+      <span class="cf-err">{{ form.notes.errors|join:", " }}</span>
+    </div>
+  </div>
+
+  <div class="pu-itemsbox">
+    <h3 class="pu-h"><svg class="i"><use href="#i-box"/></svg><span data-i18n>Items &amp; quantity</span></h3>
+    <div class="table-wrap">
+      <table class="pu-items">
+        <thead>
+          <tr>
+            <th data-i18n>Product</th><th data-i18n>Quantity</th><th data-i18n>Unit cost</th>
+            <th data-i18n>GST %</th><th data-i18n>Line total</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="itemRows">
+          {% for r in rows %}{% include 'product_stock/_purchase_row.html' %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <button type="button" id="addRow" class="btn btn-outline btn-i pu-add"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>Add item</span></button>
+
+    <div class="pu-totals">
+      <div><span data-i18n>Subtotal</span><b id="tSub">₹0.00</b></div>
+      <div><span data-i18n>GST</span><b id="tGst">₹0.00</b></div>
+      <div class="grand"><span data-i18n>Total</span><b id="tTotal">₹0.00</b></div>
+    </div>
+  </div>
+
+  <div class="pu-actions">
+    <a class="btn-ghost" href="{% url 'product_stock:purchase_list' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Cancel</span></a>
+    <button class="btn-primary" type="submit"><svg class="i"><use href="#i-save"/></svg><span data-i18n>Save</span></button>
+  </div>
+</form>
+
+<template id="rowTpl">{% include 'product_stock/_purchase_row.html' with r=blank %}</template>
+
+<script>
+(function () {
+  var body = document.getElementById('itemRows');
+  if (!body) return;
+  var tpl = document.getElementById('rowTpl');
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function money(n) { return '₹' + n.toFixed(2); }
+
+  function calc() {
+    var sub = 0, tax = 0;
+    body.querySelectorAll('tr').forEach(function (tr) {
+      var line = num(tr.querySelector('[name=qty]').value) * num(tr.querySelector('[name=cost]').value);
+      var gst = line * num(tr.querySelector('[name=gst]').value) / 100;
+      tr.querySelector('.line').textContent = money(line + gst);
+      sub += line; tax += gst;
+    });
+    document.getElementById('tSub').textContent = money(sub);
+    document.getElementById('tGst').textContent = money(tax);
+    document.getElementById('tTotal').textContent = money(sub + tax);
+  }
+
+  body.addEventListener('input', calc);
+  body.addEventListener('change', function (e) {
+    if (e.target.name !== 'product') return;
+    var o = e.target.selectedOptions[0], tr = e.target.closest('tr');
+    if (o && o.value) {
+      tr.querySelector('[name=cost]').value = o.dataset.cost;
+      tr.querySelector('[name=gst]').value = o.dataset.gst;
+      var q = tr.querySelector('[name=qty]');
+      if (!q.value) q.value = 1;
+    }
+    calc();
+  });
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('.rm');
+    if (!b) return;
+    var tr = b.closest('tr');
+    if (body.querySelectorAll('tr').length > 1) {
+      tr.remove();
+    } else {
+      tr.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+      tr.querySelector('select').value = '';
+    }
+    calc();
+  });
+  document.getElementById('addRow').addEventListener('click', function () {
+    body.appendChild(tpl.content.cloneNode(true));
+    calc();
+  });
+  calc();
+})();
+</script>
+{% endblock %}

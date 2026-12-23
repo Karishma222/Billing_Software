@@ -1,0 +1,147 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Low Stock Alerts{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}low{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-xcircle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></symbol>
+</svg>
+
+<div class="pl-banner ls-banner">
+  <svg class="bn-waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path class="bw1" d="M0 90 C200 30 380 130 600 80 S1000 20 1200 70 V140 H0Z"/>
+    <path class="bw2" d="M0 115 C240 70 420 140 680 105 S1040 60 1200 100 V140 H0Z"/>
+  </svg>
+  <span class="pl-tile"><svg class="i"><use href="#i-bell"/></svg></span>
+  <div>
+    <h2 data-i18n>Low Stock Alerts</h2>
+    <p data-i18n>Products at or below their reorder level</p>
+  </div>
+  <svg class="ls-art" viewBox="0 0 320 140" aria-hidden="true">
+    <rect class="art-shelf" x="150" y="18" width="5" height="120"/>
+    <rect class="art-shelf" x="238" y="18" width="5" height="120"/>
+    <rect class="art-shelf" x="140" y="92" width="110" height="5"/>
+    <rect class="art-box" x="62" y="96" width="54" height="42" rx="3"/>
+    <rect class="art-box2" x="116" y="96" width="54" height="42" rx="3"/>
+    <rect class="art-box" x="86" y="56" width="54" height="40" rx="3"/>
+    <rect class="art-box2" x="170" y="52" width="58" height="40" rx="3"/>
+    <rect class="art-box" x="176" y="12" width="52" height="40" rx="3"/>
+    <rect class="art-box2" x="228" y="96" width="50" height="42" rx="3"/>
+    <path class="art-warn" d="M268 28 L316 120 H220 Z"/>
+    <path class="art-warn-in" d="M268 48 L300 112 H236 Z"/>
+    <rect class="art-bang" x="264" y="64" width="8" height="28" rx="3"/>
+    <circle class="art-bang" cx="268" cy="102" r="5"/>
+  </svg>
+</div>
+
+<div class="ls-top">
+  <div class="ls-cards">
+    <div class="ls-card out">
+      <span class="ls-ic"><svg class="i"><use href="#i-box"/></svg></span>
+      <div><small data-i18n>Out of Stock</small><b>{{ out_count }}</b></div>
+    </div>
+    <div class="ls-card low">
+      <span class="ls-ic"><svg class="i"><use href="#i-alert"/></svg></span>
+      <div><small data-i18n>Low Stock</small><b>{{ low_count }}</b></div>
+    </div>
+  </div>
+
+  <form method="get" class="ls-bar">
+    <div class="search">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search products…" data-i18n-ph>
+    </div>
+    <a class="btn btn-outline btn-i" href="{% url 'product_stock:low_stock' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Reset</span></a>
+    <a class="btn btn-i" href="{% url 'product_stock:stock_in' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>Stock In</span></a>
+  </form>
+</div>
+
+<div class="table-wrap lg-wrap">
+  <table class="tree-table lg-table">
+    <thead>
+      <tr>
+        <th data-i18n>PRODUCT NAME</th>
+        <th data-i18n>CATEGORY</th>
+        <th data-i18n>STOCK</th>
+        <th data-i18n>REORDER LEVEL</th>
+        <th data-i18n>SHORTAGE</th>
+        <th data-i18n>STATUS</th>
+        <th data-i18n>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in rows %}
+      <tr>
+        <td>
+          <span class="pname">
+            <span class="thumb">
+              {% if p.image %}<img src="{% url 'product_stock:product_image' p.pk %}" alt="{{ p.name }}" loading="lazy">{% else %}<svg class="i"><use href="#i-box"/></svg>{% endif %}
+            </span>
+            <span class="name-cell">
+              <a class="nm" href="{% url 'product_stock:product_detail' p.pk %}">{{ p.name }}</a>
+              <span class="subtext">{{ p.sku }}</span>
+            </span>
+          </span>
+        </td>
+        <td>{{ p.category.name }}</td>
+        <td><b>{{ p.stock }}</b> <span class="muted small">{{ p.unit }}</span></td>
+        <td>{{ p.reorder_level }}</td>
+        <td>{% if p.short %}<span class="short">-{{ p.short }}</span>{% else %}-{% endif %}</td>
+        <td>
+          {% if p.state == 'out' %}
+          <span class="sbadge2 out"><svg class="i sm"><use href="#i-xcircle"/></svg><span data-i18n>Out of Stock</span></span>
+          {% else %}
+          <span class="sbadge2 low"><svg class="i sm"><use href="#i-alert"/></svg><span data-i18n>Low Stock</span></span>
+          {% endif %}
+        </td>
+        <td class="actions-cell">
+          <a class="sq-btn" title="View" href="{% url 'product_stock:product_detail' p.pk %}"><svg class="i"><use href="#i-eye"/></svg></a>
+          <a class="sq-btn" title="Ledger" href="{% url 'product_stock:stock_ledger' %}?product={{ p.pk }}"><svg class="i"><use href="#i-list"/></svg></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" data-i18n>No low stock products. 🎉</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="lg-foot">
+  <span class="info">
+    <span data-i18n>Showing</span> {{ page_obj.start_index }} <span data-i18n>to</span> {{ page_obj.end_index }}
+    <span data-i18n>of</span> {{ total }} <span data-i18n>entries</span>
+  </span>
+  <div class="pager">
+    {% if page_obj.has_previous %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}"><svg class="i"><use href="#i-left"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-left"/></svg></span>
+    {% endif %}
+    {% for pg in pages %}
+      {% if pg.is_page %}
+      <a class="pg {% if pg.n == page_obj.number %}on{% endif %}" href="?{% if qs %}{{ qs }}&{% endif %}page={{ pg.n }}">{{ pg.n }}</a>
+      {% else %}
+      <span class="pg dots">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}"><svg class="i"><use href="#i-right"/></svg></a>
+    {% else %}
+    <span class="pg disabled"><svg class="i"><use href="#i-right"/></svg></span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wave-foot" aria-hidden="true">
+  <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <path class="wf1" d="M0 80 C240 20 480 140 720 80 S1200 20 1440 80 V160 H0Z"/>
+    <path class="wf2" d="M0 110 C300 60 520 150 800 105 S1250 70 1440 110 V160 H0Z"/>
+    <path class="wf3" d="M0 142 C260 112 560 160 860 136 S1280 116 1440 142 V160 H0Z"/>
+  </svg>
+</div>
+{% endblock %}

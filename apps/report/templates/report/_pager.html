@@ -1,0 +1,22 @@
+<div class="rp-foot">
+  <span><span data-i18n>Showing</span> {{ page_obj.start_index }} <span data-i18n>to</span> {{ page_obj.end_index }} <span data-i18n>of</span> {{ total }}</span>
+  <div class="rp-pager">
+    {% if page_obj.has_previous %}
+    <a class="rp-pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}"><svg class="rp-i"><use href="#rp-left"/></svg></a>
+    {% else %}
+    <span class="rp-pg off"><svg class="rp-i"><use href="#rp-left"/></svg></span>
+    {% endif %}
+    {% for pg in pages %}
+      {% if pg.is_page %}
+      <a class="rp-pg {% if pg.n == page_obj.number %}on{% endif %}" href="?{% if qs %}{{ qs }}&{% endif %}page={{ pg.n }}">{{ pg.n }}</a>
+      {% else %}
+      <span class="rp-pg dots">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a class="rp-pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}"><svg class="rp-i"><use href="#rp-right"/></svg></a>
+    {% else %}
+    <span class="rp-pg off"><svg class="rp-i"><use href="#rp-right"/></svg></span>
+    {% endif %}
+  </div>
+</div>

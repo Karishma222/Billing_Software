@@ -1,0 +1,145 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Product List{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}products{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+</svg>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a class="crumb-home" href="{% url 'product_stock:category_list' %}" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></a>
+  <svg class="i sm sep"><use href="#i-right"/></svg>
+  <a href="{% url 'product_stock:product_list' %}" data-i18n>Products</a>
+  <svg class="i sm sep"><use href="#i-right"/></svg>
+  <span class="cur" data-i18n>Product List</span>
+</nav>
+
+<div class="pl-banner">
+  <span class="pl-tile"><svg class="i"><use href="#i-box"/></svg></span>
+  <div>
+    <h2 data-i18n>Product List</h2>
+    <p data-i18n>View and manage your products</p>
+  </div>
+  <span class="pl-stat">{{ total }} <span data-i18n>products</span></span>
+</div>
+
+{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+
+<form method="get" class="list-bar pl-bar">
+  <div class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input type="text" name="q" value="{{ q }}" placeholder="Search products…" data-i18n-ph>
+  </div>
+  <select name="category">
+    <option value="" data-i18n>All Categories</option>
+    {% for c in categories %}
+    <option value="{{ c.pk }}" {% if cat == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.full_name }}</option>
+    {% endfor %}
+  </select>
+  <select name="status">
+    <option value="" data-i18n>All Status</option>
+    <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+    <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+  </select>
+  <label class="chip"><input type="checkbox" name="low" value="1" {% if low %}checked{% endif %}><span data-i18n>Low stock only</span></label>
+  <a class="btn btn-outline btn-i" href="{% url 'product_stock:product_list' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Reset</span></a>
+  <a class="btn btn-i" href="{% url 'product_stock:product_add' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>Add Product</span></a>
+</form>
+
+<section class="card pl-main">
+  <div class="table-wrap">
+    <table class="tree-table prod-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th data-i18n>PRODUCT NAME</th>
+          <th data-i18n>CATEGORY</th>
+          <th data-i18n>SKU</th>
+          <th data-i18n>PRICE</th>
+          <th data-i18n>STOCK</th>
+          <th data-i18n>STATUS</th>
+          <th data-i18n>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in rows %}
+        <tr>
+          <td class="num">{{ page_obj.start_index|add:forloop.counter0 }}</td>
+          <td>
+            <span class="pname">
+              <span class="thumb">
+                {% if p.image %}<img src="{% url 'product_stock:product_image' p.pk %}" alt="{{ p.name }}" loading="lazy">{% else %}<svg class="i"><use href="#i-box"/></svg>{% endif %}
+              </span>
+              <span class="name-cell">
+                <a class="nm" href="{% url 'product_stock:product_detail' p.pk %}">{{ p.name }}</a>
+                <span class="subtext">{{ p.unit }}{% if p.barcode %} • {{ p.barcode }}{% endif %}</span>
+              </span>
+            </span>
+          </td>
+          <td><span class="cbadge cb-{{ p.badge }}"><svg class="i sm"><use href="#i-folder"/></svg>{{ p.category.name }}</span></td>
+          <td>{{ p.sku }}</td>
+          <td><span class="price">₹{{ p.selling_price|floatformat:2 }}</span></td>
+          <td><span class="stock {% if p.low %}low{% endif %}">{{ p.stock }}</span></td>
+          <td>
+            {% if p.is_active %}
+            <span class="pill-status pill-active"><i class="dot"></i><span data-i18n>Active</span></span>
+            {% else %}
+            <span class="pill-status pill-inactive"><i class="dot"></i><span data-i18n>Inactive</span></span>
+            {% endif %}
+          </td>
+          <td class="actions-cell">
+            <a class="icon-btn" title="Edit" href="{% url 'product_stock:product_edit' p.pk %}"><svg class="i"><use href="#i-edit"/></svg></a>
+            <form method="post" action="{% url 'product_stock:product_delete' p.pk %}"
+                  onsubmit="return confirm('Delete this product?');">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="icon-btn danger" title="Delete" type="submit"><svg class="i"><use href="#i-trash"/></svg></button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" data-i18n>No products yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pl-foot">
+    <span>
+      <span data-i18n>Showing</span> {{ page_obj.start_index }} <span data-i18n>to</span> {{ page_obj.end_index }}
+      <span data-i18n>of</span> {{ total }} <span data-i18n>products</span>
+    </span>
+    <div class="pager">
+      {% if page_obj.has_previous %}
+      <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}"><svg class="i"><use href="#i-left"/></svg></a>
+      {% else %}
+      <span class="pg disabled"><svg class="i"><use href="#i-left"/></svg></span>
+      {% endif %}
+      {% for pg in pages %}
+        {% if pg.is_page %}
+        <a class="pg {% if pg.n == page_obj.number %}on{% endif %}" href="?{% if qs %}{{ qs }}&{% endif %}page={{ pg.n }}">{{ pg.n }}</a>
+        {% else %}
+        <span class="pg dots">…</span>
+        {% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}
+      <a class="pg" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}"><svg class="i"><use href="#i-right"/></svg></a>
+      {% else %}
+      <span class="pg disabled"><svg class="i"><use href="#i-right"/></svg></span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

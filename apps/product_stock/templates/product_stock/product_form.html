@@ -1,0 +1,57 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Add / Edit Product{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}products{% endblock %}
+{% block page_title %}Add / Edit Product{% endblock %}
+
+{% block content %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+</svg>
+
+<div class="card narrow">
+  {% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-grid">
+      {% for field in form %}
+      {% if field.name != 'image' and field.name != 'remove_image' %}
+      <div>
+        <label for="{{ field.id_for_label }}" data-i18n>{{ field.label }}</label>
+        {{ field }}
+        <span class="err small">{{ field.errors|join:", " }}</span>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="img-field">
+      <label data-i18n>Product image</label>
+      <div class="img-row">
+        <span class="thumb lg">
+          {% if obj and obj.image %}<img src="{% url 'product_stock:product_image' obj.pk %}" alt="">{% else %}<svg class="i"><use href="#i-box"/></svg>{% endif %}
+        </span>
+        {{ form.image }}
+      </div>
+      <span class="err small">{{ form.image.errors|join:", " }}</span>
+      {% if obj %}
+      <label class="check">{{ form.remove_image }} <span data-i18n>Remove image</span></label>
+      {% endif %}
+    </div>
+
+    <div class="form-actions">
+      {% if obj %}
+      <button class="btn btn-danger push-left" type="submit" form="delForm" data-i18n>Delete</button>
+      {% endif %}
+      <a class="btn btn-outline" href="{% url 'product_stock:product_list' %}" data-i18n>Cancel</a>
+      <button class="btn" type="submit" data-i18n>Save</button>
+    </div>
+  </form>
+
+  {% if obj %}
+  <form id="delForm" method="post" action="{% url 'product_stock:product_delete' obj.pk %}"
+        onsubmit="return confirm('Delete this product?');">{% csrf_token %}</form>
+  {% endif %}
+</div>
+{% endblock %}

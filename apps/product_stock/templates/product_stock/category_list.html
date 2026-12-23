@@ -1,0 +1,147 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Category Management{% endblock %}
+{% block active %}products{% endblock %}
+{% block tab %}categories{% endblock %}
+{% block page_title %}Category Management{% endblock %}
+
+{% block content %}
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+<p class="subtitle" data-i18n>Organize your categories in a structured way</p>
+
+{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+
+<div class="card">
+  <form method="get" class="list-bar">
+    <div class="search">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search categories or products…" data-i18n-ph>
+    </div>
+    <select name="status" onchange="this.form.submit()">
+      <option value="" data-i18n>All Status</option>
+      <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+    </select>
+    <select name="level" onchange="this.form.submit()">
+      <option value="" data-i18n>All Levels</option>
+      <option value="main" {% if level == 'main' %}selected{% endif %}>Main Category</option>
+      <option value="sub" {% if level == 'sub' %}selected{% endif %}>Sub-Category</option>
+      <option value="product" {% if level == 'product' %}selected{% endif %}>Product</option>
+    </select>
+    <a class="btn btn-outline btn-i" href="{% url 'product_stock:category_list' %}"><svg class="i"><use href="#i-reset"/></svg><span data-i18n>Reset</span></a>
+    <a class="btn btn-i" href="{% url 'product_stock:category_add' %}"><svg class="i"><use href="#i-plus"/></svg><span data-i18n>New Category</span></a>
+  </form>
+
+  <div class="table-wrap">
+    <table class="tree-table">
+      <thead>
+        <tr>
+          <th data-i18n>NAME</th>
+          <th data-i18n>TYPE</th>
+          <th data-i18n>PARENT CATEGORY</th>
+          <th data-i18n>PRODUCTS</th>
+          <th data-i18n>STATUS</th>
+          <th data-i18n>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr class="lvl{{ r.level }} {{ r.kind }}{% if collapsed and r.level %} hidden-row{% endif %}" data-key="{{ r.key }}" data-parent="{{ r.parent }}">
+          <td class="tcell tl{{ r.level }}">
+            {% if r.guides %}<span class="guides">{% for g in r.guides %}<i class="g g-{{ g }}"></i>{% endfor %}</span>{% endif %}
+
+            {% if r.expandable %}
+            <button type="button" class="exp{% if collapsed %} collapsed{% endif %}" data-tgl="{{ r.key }}" aria-label="Expand"><svg class="i"><use href="#i-chev"/></svg></button>
+            {% else %}
+            <span class="exp-sp"></span>
+            {% endif %}
+
+            {% if r.kind == 'product' %}
+            <a class="thumb" href="{% url 'product_stock:product_detail' r.obj.pk %}">
+              {% if r.obj.image %}<img src="{% url 'product_stock:product_image' r.obj.pk %}" alt="{{ r.name }}" loading="lazy">{% else %}<svg class="i"><use href="#i-box"/></svg>{% endif %}
+            </a>
+            {% elif r.type == 'main' %}
+            <i class="tile tile-main"><svg class="i"><use href="#i-folder"/></svg></i>
+            {% else %}
+            <i class="tile tile-sub"><svg class="i"><use href="#i-folder"/></svg></i>
+            {% endif %}
+
+            <span class="name-cell">
+              {% if r.kind == 'product' %}
+              <a class="nm" href="{% url 'product_stock:product_detail' r.obj.pk %}">{{ r.name }}</a>
+              {% else %}
+              <span class="nm">{{ r.name }}</span>
+              {% endif %}
+              <span class="subtext">{{ r.subtext }}</span>
+            </span>
+          </td>
+          <td>
+            {% if r.type == 'main' %}<span class="type-pill type-main" data-i18n>Main Category</span>
+            {% elif r.type == 'sub' %}<span class="type-pill type-sub" data-i18n>Sub-Category</span>
+            {% else %}<span class="type-pill type-product" data-i18n>Product</span>{% endif %}
+          </td>
+          <td>{{ r.parent_name|default:"-" }}</td>
+          <td>
+            {% if r.kind == 'product' %}
+            <span class="price">₹{{ r.price|floatformat:2 }}</span>
+            {% else %}
+            <span class="badge"><svg class="i sm"><use href="#i-box"/></svg>{{ r.count }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.active %}
+            <span class="pill-status pill-active"><i class="dot"></i><span data-i18n>Active</span></span>
+            {% else %}
+            <span class="pill-status pill-inactive"><i class="dot"></i><span data-i18n>Inactive</span></span>
+            {% endif %}
+          </td>
+          <td class="actions-cell">
+            {% if r.kind == 'category' %}
+            <a class="icon-btn" title="Edit" href="{% url 'product_stock:category_edit' r.obj.pk %}"><svg class="i"><use href="#i-edit"/></svg></a>
+            <form method="post" action="{% url 'product_stock:category_delete' r.obj.pk %}"
+                  onsubmit="return confirm('Delete this category?');">
+              {% csrf_token %}
+              <button class="icon-btn danger" title="Delete" type="submit"><svg class="i"><use href="#i-trash"/></svg></button>
+            </form>
+            {% else %}
+            <a class="icon-btn" title="Edit" href="{% url 'product_stock:product_edit' r.obj.pk %}"><svg class="i"><use href="#i-edit"/></svg></a>
+            <form method="post" action="{% url 'product_stock:product_delete' r.obj.pk %}"
+                  onsubmit="return confirm('Delete this product?');">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="icon-btn danger" title="Delete" type="submit"><svg class="i"><use href="#i-trash"/></svg></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" data-i18n>No categories yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="list-foot">
+    <div class="legend">
+      <span><i class="tile tile-main"><svg class="i"><use href="#i-folder"/></svg></i><span data-i18n>Main Category</span></span>
+      <span><i class="tile tile-sub"><svg class="i"><use href="#i-folder"/></svg></i><span data-i18n>Sub-Category</span></span>
+      <span><i class="tile tile-prod"><svg class="i"><use href="#i-box"/></svg></i><span data-i18n>Product</span></span>
+    </div>
+    <div class="total-pill">
+      <svg class="i"><use href="#i-info"/></svg>
+      <span data-i18n>Total Categories</span>: {{ total_categories }} |
+      <span data-i18n>Total Products</span>: {{ total_products }}
+    </div>
+  </div>
+</div>
+{% endblock %}

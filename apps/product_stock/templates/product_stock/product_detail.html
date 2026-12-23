@@ -1,0 +1,66 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Product Details{% endblock %}
+{% block active %}products{% endblock %}
+{% block page_title %}Product Details{% endblock %}
+{% block tab %}products{% endblock %}
+
+
+{% block content %}
+<div class="toolbar" style="margin-top:16px;">
+  <a class="btn btn-outline" href="{% url 'product_stock:product_list' %}" data-i18n>Back</a>
+  <a class="btn ml-auto" href="{% url 'product_stock:product_edit' p.pk %}" data-i18n>Edit</a>
+</div>
+{% for m in messages %}<p style="color:var(--green);">{{ m }}</p>{% endfor %}
+<div class="grid3">
+  <div class="card">
+    <h3 data-i18n>Basic details</h3>
+    <div class="kv"><span data-i18n>Product name</span><b>{{ p.name }}</b></div>
+    <div class="kv"><span data-i18n>SKU</span><b>{{ p.sku }}</b></div>
+    <div class="kv"><span data-i18n>Barcode</span><b>{{ p.barcode|default:"-" }}</b></div>
+    <div class="kv"><span data-i18n>HSN code</span><b>{{ p.hsn_code|default:"-" }}</b></div>
+    <div class="kv"><span data-i18n>Category</span><b>{{ p.category.name }}</b></div>
+    <div class="kv"><span data-i18n>Unit</span><b>{{ p.unit }}</b></div>
+    <div class="kv"><span data-i18n>Status</span>
+      <b>{% if p.is_active %}<span data-i18n>Active</span>{% else %}<span data-i18n>Inactive</span>{% endif %}</b></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n>Pricing & tax</h3>
+    <div class="kv"><span data-i18n>GST rate</span><b>{{ p.gst_rate }}%</b></div>
+    <div class="kv"><span data-i18n>MRP</span><b>₹{{ p.mrp }}</b></div>
+    <div class="kv"><span data-i18n>Selling price</span><b>₹{{ p.selling_price }}</b></div>
+    <div class="kv"><span data-i18n>Purchase price</span><b>₹{{ p.purchase_price }}</b></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n>Stock summary</h3>
+    <div class="kv"><span data-i18n>Current stock</span><b>{{ p.stock }} {{ p.unit }}</b></div>
+    <div class="kv"><span data-i18n>Reorder level</span><b>{{ p.reorder_level }}</b></div>
+    <div class="kv"><span data-i18n>Status</span>
+      {% if is_low %}<b class="err" data-i18n>Low stock</b>{% else %}<b data-i18n>In stock</b>{% endif %}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 data-i18n>Price-change history</h3>
+  <table>
+    <thead>
+      <tr>
+        <th data-i18n>DATE</th><th data-i18n>OLD SELLING</th><th data-i18n>NEW SELLING</th>
+        <th data-i18n>OLD PURCHASE</th><th data-i18n>NEW PURCHASE</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.changed_at|date:"d/m/Y H:i" }}</td>
+        <td>₹{{ h.old_selling_price }}</td><td>₹{{ h.new_selling_price }}</td>
+        <td>₹{{ h.old_purchase_price }}</td><td>₹{{ h.new_purchase_price }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" data-i18n>No price changes yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'product_stock/base_ps.html' %}
+{% block title %}Purchase Details{% endblock %}
+{% block active %}stock{% endblock %}
+{% block tab %}purchases{% endblock %}
+{% block tabs %}{% include 'product_stock/_stock_tabs.html' %}{% endblock %}
+{% block page_title %}{% endblock %}
+
+{% block content %}
+{% include 'product_stock/_stock_icons.html' %}
+{% include 'product_stock/_purchase_icons.html' %}
+
+<div class="pu-banner">
+  <span class="pu-tile"><svg class="i"><use href="#i-file"/></svg></span>
+  <div>
+    <h2 data-i18n>Purchase Details</h2>
+    <p><span data-i18n>Module 3 · Product, Stock &amp; Purchase</span></p>
+    <span class="pu-underline"></span>
+  </div>
+  {% include 'product_stock/_purchase_art.html' %}
+</div>
+
+{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+
+<div class="toolbar pu-tools">
+  <a class="btn btn-outline btn-i" href="{% url 'product_stock:purchase_list' %}"><svg class="i"><use href="#i-left"/></svg><span data-i18n>Back</span></a>
+  <span class="rs-pill">{{ pu.purchase_no }}</span>
+</div>
+
+<div class="pu-dgrid">
+  <div class="card pu-dcard">
+    <div class="pu-dhead"><span class="pu-dic"><svg class="i"><use href="#i-truck"/></svg></span><h3 data-i18n>Supplier &amp; invoice</h3></div>
+    <div class="kv"><span data-i18n>Purchase No.</span><b>{{ pu.purchase_no }}</b></div>
+    <div class="kv"><span data-i18n>Supplier</span><b>{{ pu.supplier_name }}</b></div>
+    <div class="kv"><span data-i18n>Invoice number</span><b>{{ pu.invoice_no|default:"-" }}</b></div>
+    <div class="kv"><span data-i18n>Date</span><b>{{ pu.date|date:"d M Y" }}</b></div>
+    <div class="kv"><span data-i18n>Note</span><b>{{ pu.notes|default:"-" }}</b></div>
+  </div>
+
+  <div class="card pu-dcard">
+    <div class="pu-dhead"><span class="pu-dic"><svg class="i"><use href="#i-box"/></svg></span><h3 data-i18n>Items</h3></div>
+    <div class="kv"><span data-i18n>Total items</span><b>{{ items|length }}</b></div>
+    <div class="kv"><span data-i18n>Total quantity</span><b>{{ total_qty }}</b></div>
+    <div class="kv"><span data-i18n>Subtotal</span><b>₹{{ pu.subtotal|floatformat:2 }}</b></div>
+  </div>
+
+  <div class="card pu-dcard">
+    <div class="pu-dhead"><span class="pu-dic"><svg class="i"><use href="#i-percent"/></svg></span><h3 data-i18n>Tax summary</h3></div>
+    {% for t in tax_rows %}
+    <div class="kv"><span>GST {{ t.rate|floatformat:"-2" }}% <small class="muted">(₹{{ t.taxable|floatformat:2 }})</small></span><b>₹{{ t.gst|floatformat:2 }}</b></div>
+    {% endfor %}
+    <div class="kv"><span data-i18n>Total GST</span><b>₹{{ pu.gst_amount|floatformat:2 }}</b></div>
+    <div class="kv grand"><span data-i18n>Grand Total</span><b>₹{{ pu.total|floatformat:2 }}</b></div>
+  </div>
+</div>
+
+<section class="card pu-sec">
+  <div class="pu-sech"><svg class="i"><use href="#i-box"/></svg><h3 data-i18n>Items</h3></div>
+  <div class="table-wrap">
+    <table class="tree-table pu-table">
+      <thead>
+        <tr>
+          <th data-i18n>Product</th><th data-i18n>Quantity</th><th data-i18n>Unit cost</th>
+          <th data-i18n>GST %</th><th data-i18n>GST</th><th data-i18n>Line total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+        <tr>
+          <td>
+            <span class="name-cell">
+              <a class="nm" href="{% url 'product_stock:product_detail' it.product.pk %}">{{ it.product.name }}</a>
+              <span class="subtext">{{ it.product.sku }}</span>
+            </span>
+          </td>
+          <td>{{ it.quantity }}</td>
+          <td>₹{{ it.unit_cost|floatformat:2 }}</td>
+          <td>{{ it.gst_rate|floatformat:"-2" }}%</td>
+          <td>₹{{ it.gst_amount|floatformat:2 }}</td>
+          <td><b>₹{{ it.total|floatformat:2 }}</b></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card pu-sec">
+  <div class="pu-sech"><svg class="i"><use href="#i-box"/></svg><h3 data-i18n>Stock posted</h3></div>
+  {% if moves %}
+  <div class="table-wrap">
+    <table class="tree-table pu-table">
+      <thead>
+        <tr>
+          <th data-i18n>Product</th><th data-i18n>Quantity added</th>
+          <th data-i18n>Balance after</th><th data-i18n>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in moves %}
+        <tr>
+          <td>{{ m.product.name }}</td>
+          <td class="mv-in">+{{ m.quantity }}</td>
+          <td><b>{{ m.balance_after }}</b></td>
+          <td>{{ m.created_at|date:"d M Y, H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="pu-empty">
+    <svg class="pu-empty-art" viewBox="0 0 220 140" aria-hidden="true">
+      <ellipse class="ea-cloud" cx="110" cy="80" rx="92" ry="50"/>
+      <path class="art-leaf" d="M44 122c4-22 16-34 34-40-2 18-10 32-34 40z"/>
+      <path class="ea-box" d="M64 64 110 44 156 64 156 106 110 126 64 106Z"/>
+      <path class="ea-boxtop" d="M64 64 110 84 156 64 110 44Z"/>
+      <circle class="ea-ok" cx="146" cy="100" r="17"/>
+      <path class="ea-tick" d="M137 100l6 6 11-12"/>
+    </svg>
+    <h3 data-i18n>No Stock Records Found</h3>
+    <p data-i18n>Stock details will appear here once added.</p>
+  </div>
+  {% endif %}
+</section>
+
+<div class="wave-foot" aria-hidden="true">
+  <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <path class="wf1" d="M0 80 C240 20 480 140 720 80 S1200 20 1440 80 V160 H0Z"/>
+    <path class="wf2" d="M0 110 C300 60 520 150 800 105 S1250 70 1440 110 V160 H0Z"/>
+    <path class="wf3" d="M0 142 C260 112 560 160 860 136 S1280 116 1440 142 V160 H0Z"/>
+  </svg>
+</div>
+{% endblock %}
